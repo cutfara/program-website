@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+    <!-- Link AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <style>
+      body {
+  font-family: "Poppins", sans-serif;
+  background-color: #fafafa; /* Warna latar belakang pastel yang lembut */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  gap: 0px; /* Space between cards */
+  background-image: url('static/images/background7.jpg');
+background-size: cover;
+background-repeat: no-repeat;
+      }
+.navbar {
+  background-color: #ff77ab; /* Warna pink pastel */
+  padding: 15px 3px;
+  border-radius: 20px; /* Sudut navbar yang melengkung */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 6px double #ff99c8;
+border-radius: 12px;
+}
+
+.navbar-brand {
+  color: rgb(249, 224, 148) !important;
+  font-weight: bold;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  padding-left: 200px; /* Memberi jarak dari kiri */
+  padding-right: 200px; /* Memberi jarak dari kanan */
+}
+
+
+.nav-link {
+  color: rgb(249, 224, 145);
+  padding: 10px 15px;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.2s;
+  border-radius: 12px; /* Sudut link yang melengkung */
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: #ff99c8; /* Warna latar belakang pastel lembut untuk link */
+}
+
+.nav-link:hover {
+  background-color: #ff66b2; /* Warna latar belakang saat hover */
+  transform: translateY(-3px); /* Efek animasi naik saat hover */
+  font-size: 1rem;
+    color: #83fa74;
+}
+
+.navbar-collapse {
+  display: flex;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 10px;
+  border: 3px dotted #f7a2c8; /* Warna soft pink */
+border-radius: 12px;
+}
+
+.hero {
+  background-color: #fcfacc; 
+  color: #ff4f81; /* Warna teks lembut */
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 30px;
+  margin: 20px 0;
+  border: 3px dashed #ffb6c1; /* Warna pink pastel muda */
+border-radius: 10px;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+header {
+  color: #357431; /* Warna teks lembut */
+  padding: 10px 0;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  margin: 20px 0;
+  background: linear-gradient(45deg, #f5f296, hsl(200, 100%, 87%));
+  border: 6px double #ffffff;
+border-radius: 12px;
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 20px inset #f5ffbe; 
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.6);
+  background-color: #ef66a2; /* Warna latar belakang pastel di dalam kartu */
+  font-family: 'Poppins', sans-serif;  /* Cute font for card text */
+  font-size: 0.5rem;  /* Adjust the font size for card description */
+  color: #3d8351;
+  border: 4px solid #ffc0cb;
+border-radius: 20%;
+width: 16rem; /* Ukuran tetap card */
+    margin-top: 10px;
+    cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.05); /* Perbesar sedikit saat di-hover */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  background-color: #ffd6e0; /* Beri efek warna lebih terang saat hover */
+}
+
+.card-img-top {
+  height: 150px;
+  object-fit: cover;
+  
+}
+
+.card-body {
+  padding: 10px;
+  background-color: #fcfacc;
+  
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #3aab40; /* Memberikan warna biru pada judul */
+}
+
+.card-description {
+  font-size: 0.6rem;
+  text-align: justify; /* Teks akan teratur rata kiri dan kanan */
+  line-height: 1.6;
+}
+.card-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #ff4d81;
+  background-color: #fcfacc;
+  padding: 5px;
+  border-top: 2px solid #ffc0cb;
+}
+.card:active {
+  transform: scale(0.95); /* Efek klik saat ditekan */
+}
+.footer {
+  background-color: #ff77ab;
+  color: #fcfacc;
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+  border-top: 3px solid #ffffa6;
+}
+
+.footer p {
+  font-size: 1000rem;
+  font-weight: 400;
+}
+
+.container {
+  padding: 20px;
+  flex: 1;
+ 
+}
+.container-fluid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Membuat container mengambil tinggi penuh layar */
+    flex-direction: column; /* Menyusun elemen secara vertikal */
+}
+
+h1.text-center {
+    font-size: 2.5rem;
+    color: #ff4d81;
+    margin-top: 24px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-shadow: 3px 3px 6px rgba(53, 16, 27, 0.4);
+    letter-spacing: 1px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffb6c1, #ff4d81);
+    display: inline-block;
+    color: white;
+    position: relative;
+    text-align: center;
+
+    width: 25%; /* Menentukan lebar kotak teks */
+    height: 70px; /* Menentukan tinggi kotak teks */
+    margin: 0 auto; /* Agar kotak teks terletak di tengah */
+}
+@media (max-width: 992px) {
+  
+  .navbar-collapse {
+    justify-content: flex-start;
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .card {
+    margin-bottom: 20px;
+  }
+}
+
+    </style>
+    <title>Home</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <a class="navbar-brand" href="/">Klasifikasi Penyakit Tanaman</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/about">Biografi Pengembang</a></li>
+          <li class="nav-item"><a class="nav-link" href="/classify">Klasifikasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="/info">Info Aplikasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact">Kontak Kami</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>Selamat datang di sistem diagnosis penyakit tanaman</h1>
+      <p>Dapatkan solusi yang tepat untuk menjaga kesehatan tanaman Anda.</p>
+    </div>
+    <header>
+      <h1 >Ayo kenali jenis penyakit pada daun</h1>
+  </header>
+  <div class="row justify-content-center align-items-start"></div>
+  <h1 class="text-center mt-5 mb-4" data-aos="zoom-in" data-aos-delay="500">daun jeruk</h1>
+  <div class="row justify-content-center align-items-start"></div>
+    <div class="container-fluid">
+      <div class="row justify-content-center">
+        <!-- Tambahkan ini di dalam setiap card -->
+<div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+  <div class="card shadow" onclick="toggleText(this)">
+    <img src="{{ url_for('static', filename='images/blackspot.jpg') }}" class="card-img-top" alt="blackspot" />
+    <div class="card-body"> 
+      <h2 class="card-title">Blackspot</h2>
+      <p class="card-description">
+        Blackspot adalah penyakit yang sering menyerang tanaman jeruk dan merupakan gejala dari infeksi jamur.
+      </p>
+      <div class="card-footer">cara mengobati</div>
+      <p class="hidden-text" style="display: none;">
+        Pengendalian Organik: Gunakan fungisida organik berbasis tembaga atau minyak neem untuk mencegah penyebaran jamur.
+        Pemangkasan Daun Terkontaminasi: Pangkas daun yang terinfeksi dan buang jauh dari tanaman untuk mencegah penyebaran lebih lanjut.
+        Pengairan yang Tepat: Hindari penyiraman yang berlebihan, terutama pada malam hari, karena kelembaban tinggi mendukung pertumbuhan jamur.
+      </p>
+    </div>
+  </div>
+</div>
+
+        <div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/canker.jpg') }}" class="card-img-top" alt="canker" />
+            <div class="card-body">
+              <h2 class="card-title">Canker</h2>
+              <p class="card-description">
+                Canker adalah istilah yang digunakan untuk menggambarkan lesi atau luka yang muncul pada batang, cabang, atau daun yang disebabkan oleh infeksi jamur atau bakteri. Dalam tanaman Jeruk, kanker dapat mengakibatkan kerusakan serius, mempengaruhi kesehatan tanaman secara keseluruhan. Canker dapat disebabkan oleh berbagai jenis jamur seperti Sclerotinia dan Botrytis , dan seringkali muncul dalam kondisi yang lembap.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/greening.jpg') }}" class="card-img-top" alt="greening" />
+            <div class="card-body">
+              <h2 class="card-title">Greening</h2>
+              <p class="card-description">
+                Greening, juga dikenal sebagai "huanglongbing" (HLB), adalah penyakit serius yang disebabkan oleh infeksi bakteri Candidatus Liberibacter . Penyakit ini biasanya menyerang pohon buah seperti jeruk dan tanaman lain dalam keluarga Rutaceae, tetapi juga dapat mempengaruhi daun Jeruk. Ciri-ciri dari greening termasuk daun yang menguning secara tidak merata dan munculnya buah yang kecil dan pahit. Penyakit ini dapat menyebabkan kerusakan permanen pada tanaman jika tidak dikelola.
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/healthy.jpg') }}" class="card-img-top" alt="healthy" />
+            <div class="card-body">
+              <h2 class="card-title">Healthy</h2>
+              <p class="card-description">
+                Kelas "Healthy" merujuk pada kondisi daun tanaman Jeruk yang sehat. Daun yang sehat memiliki warna hijau cerah, tidak menunjukkan tanda-tanda kerusakan, infeksi, atau hewan pengganggu. Daun yang sehat berfungsi secara optimal dalam proses fotosintesis, respirasi, dan transpirasi, dan berkontribusi pada pertumbuhan tanaman secara keseluruhan.
+              </p>
+            </div>
+          </div>
+        </div>
+    
+        <!-- Card 5 -->
+        <div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/young healthy.jpg') }}" class="card-img-top" alt="young healthy" />
+            <div class="card-body">
+              <h2 class="card-title">Young Healthy</h2>
+              <p class="card-description">
+                Kelas "Young Healthy" merujuk pada daun muda yang juga dalam kondisi sehat. Daun muda biasanya memiliki warna hijau segar, lebih lembut, dan lebih rentan terhadap penyakit serta hama dibandingkan daun yang lebih tua. Namun, jika dikelola dengan baik, daun muda dapat berkembang dengan baik dan mendukung pertumbuhan tanaman yang optimal.
+              </p>
+            </div>
+          </div>
+        </div>
+        <h1 class="text-center mt-5 mb-4" data-aos="zoom-in" data-aos-delay="500">daun kentang</h1>
+        <div class="row justify-content-center align-items-start"></div>
+        <div class="col-md-2 mb-4" data-aos="zoom-in">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/early blight.jpg') }}" class="card-img-top" alt="early blight" />
+            <div class="card-body">
+              <h2 class="card-title">Early Blight</h2>
+              <p class="card-description">
+                Early blight disebabkan oleh jamur Alternaria solani. Gejala awalnya muncul sebagai bintik coklat kecil berbentuk melingkar dengan cincin konsentris seperti mata banteng. Seiring waktu, bintik-bintik ini membesar dan bisa menyebabkan nekrosis pada daun. Penyakit ini biasanya menyerang daun yang lebih tua terlebih dahulu dan dapat melemahkan tanaman, mengurangi hasil panen secara signifikan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/healthy1.jpg') }}" class="card-img-top" alt="healthy kentang" />
+            <div class="card-body">
+              <h2 class="card-title">Healthy</h2>
+              <p class="card-description">
+                Daun kentang yang sehat berwarna hijau cerah dengan permukaan yang rata dan tidak memiliki bercak, lubang, atau tanda-tanda infeksi. Jaringan daun kuat dan tidak menunjukkan tanda-tanda layu atau nekrosis. Tanaman yang sehat memiliki pertumbuhan yang optimal dan lebih tahan terhadap penyakit.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/late blight.jpg') }}" class="card-img-top" alt="late blight" />
+            <div class="card-body">
+              <h2 class="card-title">late Blight</h2>
+              <p class="card-description">
+                Late blight disebabkan oleh patogen Phytophthora infestans, yang juga menjadi penyebab utama kelaparan kentang di Irlandia pada abad ke-19. Gejala awalnya berupa bercak hijau tua atau coklat dengan tepi yang tidak beraturan dan sering kali dikelilingi oleh halo kuning. Saat kelembaban tinggi, bagian bawah daun dapat menunjukkan pertumbuhan jamur putih. Penyakit ini menyebar dengan cepat dan dapat menyebabkan kehancuran total tanaman jika tidak dikendalikan.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="row justify-content-center align-items-start"></div>
+        <h1 class="text-center mt-5 mb-4" data-aos="zoom-in" data-aos-delay="500">daun pisang</h1>
+        <div class="row justify-content-center align-items-start"></div>
+        <div class="col-md-2 mb-4" data-aos="zoom-in" ata-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/cordana.jpg') }}" class="card-img-top" alt="cordana" />
+            <div class="card-body">
+              <h2 class="card-title">cordana</h2>
+              <p class="card-description">
+                Cordana adalah salah satu penyakit yang disebabkan oleh jamur Cordana musae yang menyerang daun tanaman pisang. Penyakit ini ditandai dengan munculnya bercak-bercak cokelat yang meluas pada permukaan daun, mengakibatkan penurunan efisiensi fotosintesis tanaman. 
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/healthypisang.jpg') }}" class="card-img-top" alt="healthy" />
+            <div class="card-body">
+              <h2 class="card-title">healthy</h2>
+              <p class="card-description">
+                Tanaman pisang yang sehat memiliki daun berwarna hijau segar dengan struktur yang utuh dan tidak terdapat tanda-tanda bercak, nekrosis, atau kerusakan lainnya. 
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/pestasiliopis.jpg') }}" class="card-img-top" alt="pestalopsiopsis" />
+            <div class="card-body">
+              <h2 class="card-title">pestalopsiopsis</h2>
+              <p class="card-description">
+                Penyakit daun yang disebabkan oleh Pestalotiopsis sp. dapat menyebabkan kerontokan daun pada beberapa tanaman, termasuk pisang. Gejala penyakit ini biasanya berupa bercak nekrotik yang menyebar dan mengakibatkan daun menjadi rapuh serta mudah gugur. 
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/sigatoka.jpg') }}" class="card-img-top" alt="sigatoka" />
+            <div class="card-body">
+              <h2 class="card-title">sigatoka</h2>
+              <p class="card-description">
+                Sigatoka hitam, yang disebabkan oleh Pseudocercospora fijiensis, adalah salah satu penyakit paling merusak pada tanaman pisang. Penyakit ini ditandai dengan bercak cokelat gelap pada daun, yang berkembang menjadi garis-garis panjang dan memengaruhi fungsi fotosintesis tanaman. 
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="footer mt-auto py-3">
+      <div class="container">
+        <span>&copy; 2024 Klasifikasi Penyakit Tanaman. All Rights Reserved.</span>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    <!-- Script AOS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000, // Durasi animasi
+    easing: 'ease-in-out', // Jenis easing animasi
+    once: true // Animasi hanya terjadi sekali saat scroll
+  });
+</script>
+<script>
+  function toggleText(card) {
+    var hiddenText = card.querySelector(".hidden-text");
+    if (hiddenText.style.display === "none") {
+      hiddenText.style.display = "block";
+    } else {
+      hiddenText.style.display = "none";
+    }
+  }
+</script>
+
+  </body>
+</html>

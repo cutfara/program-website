@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+     body {
+    font-family: "Roboto", sans-serif;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background-image: url('static/images/background8.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.navbar {
+  background-color: #ff77ab; /* Warna pink pastel */
+  padding: 15px 3px;
+  border-radius: 20px; /* Sudut navbar yang melengkung */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 6px double #ff99c8;
+border-radius: 12px;
+}
+
+.navbar-brand {
+  color: rgb(249, 224, 148) !important;
+  font-weight: bold;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  padding-left: 200px; /* Memberi jarak dari kiri */
+  padding-right: 200px; /* Memberi jarak dari kanan */
+}
+
+.nav-link {
+  color: rgb(249, 224, 145);
+  padding: 10px 15px;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.2s;
+  border-radius: 12px; /* Sudut link yang melengkung */
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: #ff99c8; /* Warna latar belakang pastel lembut untuk link */
+}
+
+.nav-link:hover {
+  background-color: #ff66b2; /* Warna latar belakang saat hover */
+  transform: translateY(-3px); /* Efek animasi naik saat hover */
+  font-size: 1rem;
+    color: #83fa74;
+}
+
+.navbar-collapse {
+  display: flex;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 10px;
+  border: 3px dotted #f7a2c8; /* Warna soft pink */
+border-radius: 12px;
+}
+
+.hero {
+  background-color: #fcfacc; 
+  color: #ff4f81; /* Warna teks lembut */
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 30px;
+  margin: 10px 0;
+  border: 3px dashed #ffb6c1; /* Warna pink pastel muda */
+border-radius: 10px;
+animation: bounce 1.5s infinite;
+}
+
+.hero h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+
+.footer {
+    background-color: #ff77ab;
+  color: #fcfacc;
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+  border-top: 3px solid #ffffa6;
+}
+
+.footer p {
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+/* Container */
+.container {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Tombol Custom */
+.btn-custom {
+    background-color: #ffb3d9 !important; /* Warna pink pastel lembut */
+    border: 2px solid #ffccf2 !important; /* Warna border pastel yang lembut */
+    color: white !important; /* Warna teks putih */
+    padding: 18px 40px; /* Ukuran padding lebih besar untuk tombol yang lebih 'mewah' */
+    font-size: 1.2rem; /* Menambahkan sedikit ukuran font */
+    font-weight: 600; /* Menambahkan sedikit ketebalan pada font */
+    border-radius: 40px; /* Sudut lebih melengkung untuk desain yang lebih modern */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Bayangan lebih lembut dan lebih lebar */
+    transition: all 0.3s ease-in-out; /* Menggunakan transisi untuk semua properti */
+    text-transform: uppercase;
+    letter-spacing: 1.5px; /* Jarak antar huruf lebih rapat untuk tampilan lebih dinamis */
+    cursor: pointer; /* Menambahkan pointer cursor saat tombol di-hover */
+    display: inline-block;
+    text-align: center;
+    outline: none;
+}
+
+/* Hover State */
+.btn-custom:hover {
+    background-color: #ff66b3 !important; /* Warna lebih cerah dan mencolok saat hover */
+    border-color: #ffd1f2 !important; /* Warna border cerah saat hover */
+    transform: translateY(-5px) scale(1.05); /* Efek mengangkat tombol ke atas dengan zoom */
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2); /* Bayangan lebih kuat dan lebih dalam */
+    color: white !important;
+    filter: brightness(1.2); /* Menambahkan sedikit efek pencahayaan saat hover */
+}
+
+/* Fokus State */
+.btn-custom:focus {
+    outline: none;
+    border-color: #ff66b3; /* Border berwarna pink cerah saat tombol terfokus */
+}
+
+/* Klik State */
+.btn-custom:active {
+    transform: translateY(2px); /* Efek tombol menekan saat diklik */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Bayangan lebih halus saat klik */
+}
+
+/* Kartu Utama */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, filter 0.3s ease;
+    border: none;
+    border-radius: 30px; /* Sudut lebih besar untuk kesan mewah */
+    overflow: hidden;
+    background-color: #fffbf2; /* Latar belakang netral dan lembut */
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1); /* Bayangan lebih besar dan halus */
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    transform: scale(0.98); /* Efek zoom out ringan saat normal */
+}
+
+/* Efek Hover pada Kartu */
+.card:hover {
+    transform: scale(1.05); /* Efek zoom yang elegan saat hover */
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2); /* Bayangan lebih tajam dengan efek 3D */
+    background-color: #ffe0f0; /* Latar belakang lebih terang dengan gradasi */
+    filter: brightness(1.1); /* Efek pencahayaan yang lebih terang */
+}
+
+/* Efek Animasi pada Card */
+.card:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ffb3d9, #ff80cc, #f979b9); /* Gradasi yang lebih dinamis */
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover:before {
+    opacity: 1; /* Menampilkan gradasi saat hover */
+}
+
+/* Gambar Kartu */
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.card-img-top:hover {
+    transform: scale(1.15); /* Efek zoom pada gambar lebih besar */
+    filter: brightness(1.2); /* Pencahayaan lebih terang saat hover */
+}
+
+/* Body Kartu */
+.card-body {
+    padding: 35px;
+    background-color: #fff;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+/* Gambar di sebelah kiri */
+.card-img-left {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 30px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Bayangan lebih tegas pada gambar */
+    transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.3s ease;
+}
+
+.card-img-left:hover {
+    transform: scale(1.3); /* Efek zoom lebih besar pada gambar */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); /* Bayangan lebih besar dan tajam */
+    filter: grayscale(50%); /* Menambahkan efek grayscale saat hover */
+}
+
+/* Teks di dalam Kartu */
+.card-body h5 {
+    font-size: 1.5rem; /* Ukuran font lebih besar untuk judul */
+    font-weight: bold;
+    color: #ff66b3; /* Warna pink pastel untuk judul */
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1); /* Bayangan lebih kuat pada teks */
+    letter-spacing: 1px; /* Memberikan jarak antar huruf */
+    text-transform: uppercase; /* Membuat teks menjadi kapital */
+}
+
+.card-body p {
+    font-size: 1.1rem;
+    color: #777;
+    line-height: 1.8;
+    font-family: 'Arial', sans-serif;
+    letter-spacing: 0.5px;
+    margin-bottom: 25px;
+}
+
+/* Efek untuk elemen gambar kecil */
+.card-img-left + .card-body {
+    display: flex;
+    align-items: center;
+}
+
+/* Tambahkan border pada gambar dan elemen lain */
+.card-body, .card-img-top {
+    border: 1px solid #ffb3d9; /* Border yang lembut */
+    border-radius: 20px; /* Sudut lebih halus pada elemen dalam kartu */
+}
+
+/* Efek Focus pada Card */
+.card:focus-within {
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3); /* Fokus lebih kuat pada kartu */
+    transform: scale(1.02); /* Sedikit pembesaran saat fokus */
+}
+/* Custom Dropdown Style */
+.custom-select {
+    background-color: #f9e0f7;
+    border: 2px solid #ffccf2;
+    color: #ff66b3;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+/* Focused State */
+.custom-select:focus {
+    border-color: #ff80cc;
+    box-shadow: 0 0 10px rgba(255, 128, 204, 0.5);
+    outline: none;
+}
+
+/* Hover Effect */
+.custom-select:hover {
+    background-color: #ffb3d9;
+    color: white;
+}
+
+/* Option styling */
+.custom-select option {
+    background-color: #fff;
+    color: #ff66b3;
+    padding: 10px;
+    font-weight: normal;
+}
+
+/* Styling for the selected option */
+.custom-select option:checked {
+    background-color: #ff80cc;
+    color: white;
+}
+
+/* Custom style for the label */
+.form-group label {
+    color: #1b4923;
+    font-size: 1.2rem;
+}
+
+
+/* Menambahkan animasi untuk latar belakang dan gambar */
+@keyframes cardAnimation {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(20px);
+        opacity: 1;
+    }
+}
+
+.card {
+    animation: cardAnimation 0.5s ease-out forwards; /* Animasi saat memuat kartu */
+}
+
+/* Tambahan efek transisi pada container */
+.container {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    transform: scale(1.03); /* Efek zoom halus pada seluruh container */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Bayangan lembut dan elegan pada container */
+}
+
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+    </style>
+    <script>
+        function previewImage(event) {
+            const image2 = document.getElementById("uploadedImageCol2");
+            const classificationResult = document.getElementById("classificationResult");
+
+            // Bersihkan hasil klasifikasi sebelumnya
+            classificationResult.innerHTML = "";
+
+            const file = event.target.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                // Tampilkan gambar yang diunggah di kolom kedua
+                image2.src = e.target.result;
+                image2.style.display = "block"; // Pastikan gambar ditampilkan
+            };
+
+            if (file) {
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Bersihkan hasil klasifikasi sebelum formulir dikirim
+        function clearResultsBeforeSubmit() {
+            const classificationResult = document.getElementById("classificationResult");
+            classificationResult.innerHTML = "";
+            return true;
+        }
+    </script>
+    <title>Klasifikasi</title>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <a class="navbar-brand" href="/">Klasifikasi Penyakit tanaman</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about">Biografi Pengembang</a></li>
+        <li class="nav-item"><a class="nav-link" href="/classify">Klasifikasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="/info">Info Aplikasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact">Kontak Kami</a></li>
+      </ul>
+    </div>
+  </nav>
+
+    <div class="hero">
+        <h1>Classification of citrus, banana, and potato leaf dieases</h1>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row mt-4">
+            <!-- Kolom Pertama untuk Unggah -->
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <h4 class="card-title text-primary">Upload and Classify</h4>
+                        <p class="card-text">Select a leaf image of Citrus, Banana, or Potato, and the result will be displayed.</p>
+                        <form method="POST" enctype="multipart/form-data" action="/classify" onsubmit="return clearResultsBeforeSubmit();">
+                            <div class="form-group">
+                                <label for="imageUpload" class="font-weight-bold d-block">
+                                    <i class="fas fa-upload fa-2x text-success mb-2"></i>
+                                    <br />Upload Leaf Image
+                                </label>
+                                <input type="file" name="file" accept="image/*" required class="form-control" id="imageUpload" onchange="previewImage(event)" />
+                            </div>
+                            <div class="form-group mt-3">
+                                <label for="jenisGambar" class="font-weight-bold d-block">Select Image Type</label>
+                                <select name="jenis_gambar" id="jenisGambar" class="form-control">
+                                    <option value="jeruk" {% if selected_model == 'jeruk' %}selected{% endif %}>Citrus</option>
+                                    <option value="kentang" {% if selected_model == 'kentang' %}selected{% endif %}>Potato</option>
+                                    <option value="pisang" {% if selected_model == 'pisang' %}selected{% endif %}>Banana</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-custom btn-block mt-3 shadow-sm">
+                                <i class="fas fa-search mr-2"></i>
+                                Show Classification Result
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Second Column for Classification Results -->
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h4 class="card-title text-secondary text-center">Preview and Classification Result</h4>
+                        <div class="d-flex align-items-start mb-4">
+                            <img id="uploadedImageCol2" class="img-fluid" alt="Uploaded Image" 
+                                 style="width: 200px; height: auto; margin-right: 20px; display: 
+                                 {% if filename or uploaded_image %}
+                                     block
+                                 {% else %}
+                                     none
+                                 {% endif %};"
+                                 src="{% if filename or uploaded_image %}{{ uploaded_image_url }}{% endif %}">
+                            <div class="flex-grow-1">
+                                <div id="classificationResult">
+                                    {% if filename %}
+                                    <h5 class="text-success">Classification Result:</h5>
+                                    <h3 class="text-primary">{{ result }}</h3>
+                                    <h6><i class="fas fa-check-circle text-success"></i> Confidence: {{ confidence }}</h6>
+            
+                                    {% for i in range(probabilities|length) %}
+                                        <!-- You can add label + probability display here -->
+                                    {% endfor %}
+                                    </ul>
+                                    {% else %}
+                                    <h5 class="text-danger">Please upload an image.</h5>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+    
+
+    <!-- Font Awesome untuk ikon -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container">
+            <span>&copy; 2024 Klasifikasi Penyakit Tanaman. All Rights Reserved.</span>
+        </div>
+    </footer>
+</body>
+</html>

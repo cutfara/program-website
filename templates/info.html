@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      body {
+    font-family: "Roboto", sans-serif;
+    background-color: #f9f9f9; /* Lighter background for a soft feel */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background-image: url('static/images/background8.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.navbar {
+  background-color: #ff77ab; /* Warna pink pastel */
+  padding: 15px 3px;
+  border-radius: 20px; /* Sudut navbar yang melengkung */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 6px double #ff99c8;
+border-radius: 12px;
+}
+
+.navbar-brand {
+  color: rgb(249, 224, 148) !important;
+  font-weight: bold;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  padding-left: 200px; /* Memberi jarak dari kiri */
+  padding-right: 200px; /* Memberi jarak dari kanan */
+}
+
+.nav-link {
+  color: rgb(249, 224, 145);
+  padding: 10px 15px;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.2s;
+  border-radius: 12px; /* Sudut link yang melengkung */
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: #ff99c8; /* Warna latar belakang pastel lembut untuk link */
+}
+
+.nav-link:hover {
+  background-color: #ff66b2; /* Warna latar belakang saat hover */
+  transform: translateY(-3px); /* Efek animasi naik saat hover */
+  font-size: 1rem;
+    color: #83fa74;
+}
+
+.navbar-collapse {
+  display: flex;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 10px;
+  border: 3px dotted #f7a2c8; /* Warna soft pink */
+border-radius: 12px;
+
+}
+.hero {
+  background-color: #fcfacc; 
+  color: #ff4f81; /* Warna teks lembut */
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 30px;
+  margin: 20px 0;
+  border: 3px dashed #ffb6c1; /* Warna pink pastel muda */
+border-radius: 10px;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+}
+
+.card {
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 15px;
+    background-color: #ffe6f1; /* Light pink background for cards */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Slight increase in shadow on hover */
+}
+
+.card-img-top {
+    width: 100%; /* Ensure the image fits the width of the card */
+    height: auto; /* Keep the image's aspect ratio */
+    object-fit: contain; /* Maintain the image's proportions without cutting it off */
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.card-body {
+    padding: 20px;
+    background-color: #fff;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.footer {
+  background-color: #ff77ab;
+  color: #fcfacc;
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+  border-top: 3px solid #ffffa6;
+}
+
+.footer p {
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.container {
+    padding: 20px;
+    flex: 1;
+}
+
+.btn-custom {
+    background-color: #ff77ab !important; /* Soft pastel pink button */
+    border-color: #ffe6f1 !important; /* Matching light border */
+    color: white !important;
+    padding: 12px 25px;
+    font-size: 1rem;
+    border-radius: 25px; /* Rounded button for a cute style */
+    transition: background-color 0.3s, transform 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-custom:hover {
+    background-color: #ff66b2 !important; /* Brighter pink on hover */
+    border-color: #ffd1e6 !important; /* Lighter border on hover */
+    transform: scale(1.05); /* Slight zoom effect */
+    color: white !important;
+}
+
+    </style>
+    <title>info</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <a class="navbar-brand" href="/">Klasifikasi Penyakit tanaman</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/about">Biografi Pengembang</a></li>
+          <li class="nav-item"><a class="nav-link" href="/classify">Klasifikasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="/info">Info Aplikasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact">Kontak Kami</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>Informasi Tentang Training Akurasi dan Rata-rata ROC AUC Seluruh Model</h1>
+    </div>
+
+    <div class="container my-5">
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card shadow">
+            <img src="../static/images/semuamodel1.png" class="card-img-top" alt="Gambar 1" />
+            <div class="card-body">
+              <h2 class="card-title">Grafik Training Seluruh Model Skenario</h2>
+              <p class="card-text">Grafik ini menunjukkan akurasi pelatihan untuk berbagai model VGG19 berdasarkan jumlah epoch. Semua model menunjukkan peningkatan akurasi seiring bertambahnya epoch, dengan model VGG19 yang dilengkapi CBAM menunjukkan performa terbaik, mendekati 1.0. Meskipun model lainnya juga mengalami peningkatan, beberapa mengalami fluktuasi lebih besar di awal pelatihan. Secara keseluruhan, grafik ini menggambarkan efektivitas model dan kontribusi CBAM terhadap peningkatan akurasi klasifikasi.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="card shadow">
+            <img src="../static/images/semuamodel2.png" class="card-img-top" alt="Gambar 2" />
+            <div class="card-body">
+              <h2 class="card-title">Kurva Avg ROC AUC Seluruh Model Skenario</h2>
+              <p class="card-text">Kurva ROC yang ditampilkan mengilustrasikan kinerja berbagai model VGG19 dalam klasifikasi "daun Jeruk" ”daun pisang” dan "daun Kentang." model untuk semua daun menunjukkan kinerja yang tinggi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer mt-auto py-3">
+      <div class="container">
+        <span>&copy; 2024 Klasifikasi Penyakit Tanaman. All Rights Reserved.</span>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+  </body>
+</html>
